@@ -1,0 +1,17 @@
+ 
+---------------------------------------ABOUT US-----------------------------------
+ 
+
+We are Team SHAYAK_ARROW. 
+Our vision is to build software solutions that make everyday life easier. 
+As passionate learners, we believe in mastering coding through practical education 
+and real-world problem-solving.
+
+
+----------------------------------ABOUT THIS PROJECT ---------------------------------
+We created this Automated M.C.Q Checker to make it easy for teachers to evaluate and 
+manage answer sheets efficiently and accurately. 
+
+                
+                            Thank you for choosing our system!
+=====================================================================================

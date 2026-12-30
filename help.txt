@@ -1,0 +1,57 @@
+ 
+
+           HELP CENTER : M.C.Q CHECKER
+
+ 
+
+ Welcome to the Automated M.C.Q Evaluation System! 
+
+
+
+ Please follow the steps below to use the software effectively:
+
+ 
+
+
+
+ ----STEP 1: CREATE ANSWER KEY 
+
+ 
+
+   Step A: Choose the option to make a new answer key sheet.
+
+   Step B: Enter the total number of questions.
+
+   Step C: Enter the correct answer option for each question as prompted on the screen. 
+
+ 
+
+           \*Note: Only valid options (A, B, C, D, or E) are accepted. Inputs are not case-sensitive.
+
+ 
+
+
+
+
+
+ ----STEP 2: EVALUATE STUDENTS  
+   Step A: Choose Option 2 from the main menu to check student answers.
+   Step B: Enter the total number of students you want to evaluate.
+   Step C: Provide all the required details (Name, Class, Roll, Answers) exactly as the program asks.
+ 
+
+
+ 
+ ----STEP 3: STUDENT OVERVIEW \& SAVE 
+
+   Step A: Enter the roll of the student to view their complete performance overview in one shot.
+
+   Step B: Type "save" when prompted, to export and save this overview securely.
+
+   ****Pless don not delete any file from main folder . To delete privious record only delete  form ANSAWER_KEYS or Report_Roll  folder in M.C.Q cheeker main folder.
+ 
+
+        Thank you for using our system!
+
+ 
+
