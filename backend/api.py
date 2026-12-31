@@ -38,6 +38,7 @@ class KeyItem(BaseModel):
 @app.post("/post_api")
 def test_post(item:KeyItem):#eta ki dhorner argument
     return {"received_name":item.name,"total":len(item.ansawers)}
+
 @app.post("/save_key")
 def save_key(item:KeyItem):
     with open(f"ANSAWER_KEYS/{item.name.upper()}.csv","w") as f:
@@ -85,5 +86,54 @@ def cheeker(item:AnsawerCheek):
                 return {"status":1,"score":score,"details":details,"report_file":report_file}
     raise HTTPException(status_code=404,detail="ansawer key file not found")        
                  
+@app.get("/ansawer_keys/{set_name}")
+def viwe_ansawer(set_name:str):
+    for file in os.listdir("ANSAWER_KEYS"):
+        if f"{set_name.upper()}.csv"==file:
+            with open (f"ANSAWER_KEYS/{set_name.upper()}.csv") as f:
+                data=f.read().splitlines()
+            ansawer_data=dict()
+            for line in data:
+                if line.strip():
+                    parts=line.split(",")
+                    ansawer_data[int(parts[0])]=parts[1].strip().upper()
+            return ansawer_data
+    raise HTTPException(status_code=404,detail="ansawer_set not found")
+            
+
+@app.get("/info/{topic}")
+def info(topic:str):
+    if topic.lower() in["about_us","help","privacy"]:
+        with open (f"{topic.lower()}.txt") as f:
+            text=f.read()
+        return {"topic":topic,"sms":text}
+    else:
+        raise HTTPException(status_code=404,detail="url not found")
+
+@app.delete("/ansawer_keys/{set_name}")
+def delete_ansawer_key(set_name:str):
+    for file in os.listdir("ANSAWER_KEYS"):
+        if f"{set_name.upper()}.csv"==file:
+            os.remove(f"ANSAWER_KEYS/{set_name.upper()}.csv")
+            return {"status":1,"sms":"file deleted"}
+    raise HTTPException(status_code=404,detail="file not found")
 
 
+@app.post("/save_final/{roll}")
+def save_record(roll:int):
+    final_report=""
+    for file in os.listdir("Report_Roll"):
+        if file.startswith(f"{roll}_"):
+            with open(f"Report_Roll/{file}","r") as f:
+                individual_record=f.read()
+            title=file.replace(".csv","").replace("_"," ").replace(f"{roll} ","")
+            final_report += f"\n{title}\n{individual_record}\n\n"
+    if final_report=="":
+        raise HTTPException(status_code=404,detail="student roll not found")
+    output_file=f"Final_result/Final_Result_{roll}.txt"
+    with open(output_file,"w") as f:
+        f.write(final_report)
+    return {"status":1,"file":output_file}
+               
+
+                

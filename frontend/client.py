@@ -1,29 +1,36 @@
 import requests as r
-urls=["http://127.0.0.1:8000/ansawer_keys","http://127.0.0.1:8000/cheek"]
 
-response=r.get(urls[0],timeout=15)
-if response.status_code!=200:
-    raise SystemExit(1)
-data=response.json()
-print("status_code",response.status_code)
-for i in data.keys():
-    print(f"{i}:{data[i]} ")
+BASE_URL = "http://127.0.0.1:8000"
 
 
-payload={
-    "name":"rahul",
-    "roll":6,
-    "ansawer_set_name":"set1",
-    "ansawer":["a","b","c","a","b"],
-    "if_true":4,
-    'if_false': 1
-}
-cheek_response=r.post(urls[1],json=payload,timeout=15)
-if cheek_response.status_code!=200:
-    raise SystemExit(1)
-print(f"status:{cheek_response.status_code}")
+def get_answer_keys():
+    response = r.get(f"{BASE_URL}/ansawer_keys", timeout=15)
+    return response.status_code, response.json()
 
-result=cheek_response.json()
-for i in result.keys():
-    print(f"{i}:{result[i]} ")
 
+def check_student(name, roll, set_name, answers, if_true, if_false):
+    payload = {
+        "name": name,
+        "roll": roll,
+        "ansawer_set_name": set_name,
+        "ansawer": answers,
+        "if_true": if_true,
+        "if_false": if_false,
+    }
+    response = r.post(f"{BASE_URL}/cheek", json=payload, timeout=15)
+    return response.status_code, response.json()
+
+
+if __name__ == "__main__":
+    status, data = get_answer_keys()
+    print(f"GET /ansawer_keys -> {status}: {data}")
+
+    status, result = check_student(
+        name="rahul",
+        roll=6,
+        set_name="set1",
+        answers=["a", "b", "c", "a", "b"],
+        if_true=4,
+        if_false=1,
+    )
+    print(f"POST /cheek -> {status}: {result}")
